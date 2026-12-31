@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>boulevard — Ashwini Arunkumar</title>
+<style>
+@font-face{font-family:B;src:url(node_modules/@fontsource/bodoni-moda/files/bodoni-moda-latin-400-normal.woff2)}
+@font-face{font-family:B;font-style:italic;src:url(node_modules/@fontsource/bodoni-moda/files/bodoni-moda-latin-400-italic.woff2)}
+@font-face{font-family:M;src:url(node_modules/@fontsource/manrope/files/manrope-latin-500-normal.woff2)}
+*{box-sizing:border-box}
+:root{--ink:#090910;--red:#ce142d;--navy:#071836;--blue:#124487;--ice:#60dfe2;--paper:#fff0ce;color:var(--paper);background:var(--ink);font:17px M,sans-serif}
+body,h1,h2,p{margin:0}
+body:after{content:'';position:fixed;inset:0;pointer-events:none;z-index:12;opacity:.09;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 150 150' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.74' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h150v150H0z'/%3E%3C/svg%3E") 0 0/150px}
+a,button{color:inherit;background:none;border:0;cursor:pointer;font:inherit;padding:0;text-decoration:none}
+:focus-visible{outline:3px solid var(--ice);outline-offset:6px}
+a:hover,nav button:hover,dialog button:hover{color:var(--ice);text-decoration:underline}
+nav,footer,.bar{display:flex;align-items:center;gap:3vw;padding:1rem 4vw;font: bold clamp(13px,1.15vw,19px) M}
+.logo{font:italic clamp(32px,4vw,70px)/1 B,serif;margin-right:auto}
+.hero,#film,.deck{position:relative;isolation:isolate;overflow:hidden}
+.hero{background:var(--navy);padding:4vw;min-height:28vw}
+.hero:before,#cut{content:'';position:absolute;inset:0;background:var(--red);clip-path:polygon(0 0,65% 0,46% 100%,0 100%);z-index:-2}
+.s{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:1;fill:var(--c);transform:translate(-50%,-50%) rotate(var(--r));pointer-events:none;z-index:-1}
+h1,.credit{font:400 7vw/1 B,serif}
+small{font:italic .44em/1.25 B,serif;display:block}
+.hero p{max-width:min(42vw,43ch);font-size:clamp(17px,1.55vw,30px);margin:1.7rem 0}
+.label,.hero a,#film button,dialog button{font:bold clamp(13px,1.1vw,19px) monospace;letter-spacing:.05em}
+.bar{justify-content:space-between;margin-top:2vw;color:var(--ice)}
+h2{font:italic clamp(40px,5.7vw,108px)/1.2 B,serif;color:var(--paper)}
+.cards{display:flex;justify-content:center;gap:11vw;padding:4vw 0 7vw}
+.deck:before,.deck:after{position:absolute;top:57%;left:-15%;width:130%;font:4vw/2 serif;color:#f03145;background:#740d26;content:'♥ ♦ ♣ ♠ ♥ ♦ ♣ ♠ ♥ ♦ ♣ ♠ ♥ ♦ ♣ ♠ ♥ ♦ ♣ ♠ ♥ ♦ ♣ ♠ ♥ ♦ ♣ ♠';white-space:nowrap;transform:rotate(16deg);z-index:-1}
+.deck:after{content:'✦　✦　✦　✦　✦　✦　✦　✦　✦　✦　✦　✦　✦　✦';background:var(--blue);color:var(--ice);transform:rotate(-15deg)}
+.card{width:min(33vw,420px);aspect-ratio:7/10;perspective:1300px;display:block;position:relative;rotate:-5deg;transition:rotate .25s,translate .25s}
+.card+ .card{rotate:5deg}
+.card:is(:hover,:focus-visible,.chosen){rotate:0deg;translate:0 -7px}
+.inner,.face{position:absolute;inset:0;display:block}
+.inner{transform-style:preserve-3d;transition:transform .68s cubic-bezier(.42,0,.16,1)}
+.chosen .inner,.back{transform:rotateY(180deg)}
+.face{backface-visibility:hidden;box-shadow:0 12px 28px #0007;border-radius:4%;background:var(--red);overflow:hidden}
+.card:nth-child(2) .face{background:var(--navy)}
+.face svg{width:100%;height:100%;display:block;font-family:B,serif}
+footer{justify-content:center;border-top:1px solid #666}
+#film{position:fixed;inset:0;background:var(--red);z-index:6}
+#film .s{width:var(--w)}
+#film button{position:absolute;bottom:5%;background:var(--ink);padding:14px 18px;z-index:9}
+#sound{left:4%}#skip{right:4%}
+.credit,#title{position:absolute;width:100%;top:50%;translate:0 -50%;text-align:center}
+.credit{padding:2vh;background:#720922;z-index:2}
+#title{font:italic 17vw/1.2 B,serif}
+#edge{z-index:3}
+dialog{margin:0;width:100%;max-width:none;max-height:none;height:100dvh;border:0;background:#670e24;color:var(--paper);padding:4vw;overflow:auto}
+dialog.blue{background:var(--navy)}
+dialog button{display:block;margin:0 0 5vw auto;padding:12px}
+dialog p{margin:1rem 0 2rem}
+dialog .art{float:right;width:25%;rotate:6deg;margin:2% 4%;position:relative;aspect-ratio:7/10}
+dialog .back{transform:none}
+details{border-top:1px solid;padding:1rem 0;max-width:60%}
+summary{cursor:pointer}
+dialog a{display:inline-block;text-decoration:underline;margin:1rem 2rem 1rem 0}
+@media(max-width:700px){
+nav{flex-wrap:wrap;gap:16px}.logo{font-size:31px}nav a:not(.logo){display:none}
+.hero{padding:10vw 6vw}.hero:before,#cut{clip-path:polygon(0 0,91% 0,51% 100%,0 100%)}
+h1,.credit{font-size:13vw}.hero p{max-width:72%;font-size:16px;text-shadow:0 1px 4px black}
+.bar{align-items:start;flex-direction:column;padding-left:7vw}
+.cards{flex-direction:column;align-items:center;padding:9vw 0 14vw;gap:16vw}.card{width:74vw}
+.deck:before,.deck:after{font-size:9vw;top:35%}.deck:after{top:73%}
+dialog .art{display:none}details{max-width:none}dialog{padding:7vw}dialog h2{font-size:13vw}dialog button{margin-bottom:12vw}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.card:is(:hover,:focus-visible){translate:0}}
+#about{background:var(--paper);color:var(--navy);position:relative;overflow:hidden;padding:6vw;isolation:isolate}
+#about h2{color:var(--ink)}
+#about p{max-width:min(58vw,65ch);line-height:1.65;margin-top:1em}
+#about svg{position:absolute;width:30%;right:4%;top:50%;transform:translateY(-50%) rotate(16deg);z-index:-1}
+#about :focus-visible{outline-color:var(--navy)}
+footer{flex-wrap:wrap;padding:2rem 0}
+@media(max-width:700px){nav .aboutLink{display:inline!important;margin-left:0}#about p{max-width:none}#about svg{position:static;transform:rotate(16deg);display:block;margin:2em auto 0;width:42%}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="heart" d="M50 94Q-15 43 6 17Q26 -6 50 20Q74 -6 94 17Q115 43 50 94"/>
+<path id="diamond" d="M50 0L87 50L50 100L13 50Z"/>
+<path id="club" d="M37 39A23 23 0 1 1 63 39A23 23 0 1 1 54 73Q55 90 66 98H34Q45 90 46 73A23 23 0 1 1 37 39"/>
+<path id="spade" d="M50 0C44 15 2 34 4 58Q7 90 46 73Q45 90 33 98H67Q55 90 54 73Q93 90 96 58C98 34 56 15 50 0"/>
+</defs></svg>
+<main><nav><a href="#" class="logo">boulevard</a><a href="#work">Investigations</a><a class="aboutLink" href="#about">About</a><a href="https://github.com/ashwiniarun8">GitHub ↗</a><button id="replay" hidden>Replay intro</button></nav>
+<section class="hero"><h1>ASHWINI <small>Arunkumar</small></h1><p>I love understanding how things work and, more importantly, <em>why</em> they work the way they do.</p><a href="#work">EXPLORE INVESTIGATIONS ↓</a></section>
+<section class="deck" id="work"><div class="bar"><h2>Investigations</h2><span class="label">TURN A CARD TO EXPLORE</span></div>
+<div class="cards"><a class="card" aria-label="The Art of Chance" href="../projects/the-art-of-chance/REPORT.html">The Art of Chance</a><a class="card" aria-label="A Matter of Time" href="../projects/a-matter-of-time/REPORT.html">A Matter of Time</a></div></section>
+<section id="about" tabindex="-1" aria-labelledby="bioTitle">
+<h2 id="bioTitle">Behind the work</h2>
+<p>Hey! I'm <strong>Ashwini Arunkumar</strong>, a Mechanical Engineering student at VIT.</p>
+<p>My interests stretch across quite a few areas, from economics and investing to engineering, mathematics and the systems that connect them. I enjoy delving into unfamiliar subjects, uncovering the principles behind them and discovering how seemingly different ideas fit together.</p>
+<p><em>boulevard</em> is a space for me to do just that. It's where I explore mathematical ideas in greater depth, examine the assumptions behind them and investigate how they can be applied and tested computationally.</p>
+<p>It's a growing collection of the questions I find interesting, the things I learn and the investigations that come out of them.</p>
+<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#diamond" fill="#ce142d"/><use href="#club" transform="translate(25 25) scale(.5)" fill="#071836"/><path d="M41 24L43 45L56 47L43 49L41 70L39 49L26 47L39 45Z" fill="#60dfe2"/></svg>
+</section><footer><a href="#work">Investigations</a><a href="#about">About</a><a href="https://github.com/ashwiniarun8">GitHub</a><span aria-disabled="true">Email</span></footer></main>
+<dialog aria-labelledby="heading"><button id="close">× BACK TO INVESTIGATIONS</button><div id="content"></div></dialog>
+<section hidden id="film" aria-label="Opening titles"><div id="cut"></div><div class="credit">ASHWINI <small>Arunkumar</small></div><div id="title">boulevard</div><button id="sound">SOUND OFF</button><button id="skip">SKIP INTRO</button></section>
+<script src="node_modules/gsap/dist/gsap.min.js"></script><script src="motion.js"></script></html>

@@ -1,0 +1,16 @@
+CSV SHA256 6d5778b4199d285652bdb288f832e510fea93abb1ffaa7b0fc0b6a9ccafba37e
+KM n=1978, deaths=1144
+Cox n=1833, deaths=1054
+Log-rank chi2=4.583119, p=0.0322884
+Overall median months 156.33
+60 months 0.7800 (0.7609, 0.7978)
+120 months 0.5923 (0.5694, 0.6145)
+180 months 0.4449 (0.4203, 0.4692)
+Negative median months 130.87
+60 months 0.6278 (0.5819, 0.6701)
+120 months 0.5138 (0.4663, 0.5592)
+180 months 0.4480 (0.3990, 0.4957)
+Positive median months 161.13
+60 months 0.8275 (0.8072, 0.8458)
+120 months 0.6172 (0.5910, 0.6422)
+180 months 0.4454 (0.4170, 0.4733)

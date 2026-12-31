@@ -1,0 +1,10 @@
+seed = 3112
+trials = 100000
+groups = 30000
+heads = 0.50225
+birthday23 = 0.5089333333333333
+threshold = 23
+pi = 3.14292
+absolute_error = 0.001327346410207042
+stay = 0.3336
+switch = 0.6664

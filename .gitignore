@@ -1,0 +1,74 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+*.nbconvert.*
+*.executed.ipynb
+.jupyter/
+.ipython/
+.pytest_cache/
+.coverage*
+htmlcov/
+
+# Local research data, including archives and intermediate files
+/projects/*/data/
+/projects/*/notebooks/outputs/
+/projects/*/figures/*
+!/projects/*/figures/.gitkeep
+/projects/*/exports/*
+!/projects/*/exports/.gitkeep
+*.tsv
+*.feather
+*.zip
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Data files
+*.csv
+*.xlsx
+*.parquet
+*.pkl
+*.joblib
+
+# Node
+node_modules/
+dist/
+build/
+
+# Editors and operating systems
+.DS_Store
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Old Python virtual environment backup
+.venv-python39-backup/
+
+# Only the named aggregate exhibits used in the reviewed VITMAS reports.
+!/projects/the-art-of-chance/figures/coin.png
+!/projects/the-art-of-chance/figures/birthdays.png
+!/projects/the-art-of-chance/figures/pi.png
+!/projects/the-art-of-chance/figures/doors.png
+!/projects/the-art-of-chance/exports/results.txt
+!/projects/the-art-of-chance/exports/precision.csv
+!/projects/the-art-of-chance/exports/birthdays.csv
+!/projects/a-matter-of-time/figures/cohort.png
+!/projects/a-matter-of-time/figures/overall.png
+!/projects/a-matter-of-time/figures/groups.png
+!/projects/a-matter-of-time/figures/forest.png
+!/projects/a-matter-of-time/figures/diagnostics.png
+!/projects/a-matter-of-time/figures/feature-impact.png
+!/projects/a-matter-of-time/figures/output.png
+!/projects/a-matter-of-time/exports/results.txt
+!/projects/a-matter-of-time/exports/coefficients.csv
+!/projects/a-matter-of-time/exports/schema.md
